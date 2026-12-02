@@ -1,21 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE_NAME, VENUE_AREA } from "@/lib/config";
 import "./globals.css";
 
-// Montserrat matches the Smash Orbit logo lettering.
-const display = Montserrat({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  style: ["normal", "italic"],
+// Fonts are bundled in app/fonts (SIL Open Font License), so the build never
+// needs to download them. Montserrat matches the Smash Orbit logo lettering.
+const display = localFont({
   variable: "--font-display",
   display: "swap",
+  src: [
+    { path: "./fonts/montserrat-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/montserrat-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/montserrat-latin-800-normal.woff2", weight: "800", style: "normal" },
+    { path: "./fonts/montserrat-latin-800-italic.woff2", weight: "800", style: "italic" },
+  ],
 });
 
-const body = Manrope({
-  subsets: ["latin"],
+const body = localFont({
   variable: "--font-body",
   display: "swap",
+  src: [
+    { path: "./fonts/manrope-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/manrope-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/manrope-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/manrope-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
 });
 
 export const metadata: Metadata = {
