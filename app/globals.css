@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  /* Deep navy with soft blue light, echoing the Smash Orbit poster */
+  body {
+    background-color: #020817;
+    background-image:
+      radial-gradient(ellipse 70% 45% at 10% -5%, rgba(27, 58, 143, 0.45), transparent 70%),
+      radial-gradient(ellipse 60% 45% at 100% 35%, rgba(18, 35, 74, 0.7), transparent 70%),
+      radial-gradient(ellipse 80% 50% at 40% 110%, rgba(12, 26, 58, 0.8), transparent 70%);
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline: 2px solid #eab43c;
+    outline-offset: 2px;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.7;
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-gold text-navy-950 hover:bg-gold-dim;
+  }
+  .btn-secondary {
+    @apply border border-navy-600 bg-navy-850 text-chalk hover:border-mist/60;
+  }
+  .btn-danger {
+    @apply border border-red-400/40 bg-red-500/10 text-red-200 hover:bg-red-500/20;
+  }
+  .btn-sm {
+    @apply rounded-lg px-3 py-2 text-xs;
+  }
+  .input {
+    @apply w-full rounded-xl border border-navy-600 bg-navy-900 px-4 py-3 text-base text-chalk placeholder:text-mist/50 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25 disabled:opacity-60;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-chalk;
+  }
+  .panel {
+    @apply rounded-2xl border border-navy-700 bg-navy-900;
+  }
+}
+
+.court-lines,
+.court-lines * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* The one load-time moment: court lines sweep in, left to right. */
+@keyframes court-sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.court-sweep {
+  animation: court-sweep 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* Reveal used when a booking step opens in response to a tap. */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.step-in {
+  animation: step-in 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
