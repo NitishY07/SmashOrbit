@@ -176,15 +176,15 @@ function PaymentScreen({
         </div>
       </div>
 
-      <div className="mt-6 grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <section className="panel flex flex-col items-center p-6 text-center" aria-label="UPI QR code">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <section className="panel flex min-w-0 flex-col items-center p-5 text-center sm:p-6" aria-label="UPI QR code">
           {qr_code_url ? (
-            <div className="rounded-2xl bg-white p-3">
+            <div className="w-full max-w-[16.5rem] rounded-2xl bg-white p-3 sm:max-w-[17.5rem]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={qr_code_url}
                 alt={`UPI QR code to pay ${formatINR(booking.amount)}`}
-                className="h-60 w-60 object-contain sm:h-64 sm:w-64"
+                className="block aspect-square h-auto w-full object-contain"
               />
             </div>
           ) : (
@@ -200,7 +200,7 @@ function PaymentScreen({
           )}
         </section>
 
-        <section className="panel flex flex-col p-6" aria-label="Payment steps">
+        <section className="panel flex min-w-0 flex-col p-5 sm:p-6" aria-label="Payment steps">
           {!hasPaymentDetails ? (
             <ErrorBanner message="Payment details haven't been set up yet. Contact the venue to complete this booking." />
           ) : (
@@ -435,7 +435,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
     <div className="mt-4 flex w-full items-center justify-between gap-3 rounded-xl border border-navy-700 bg-navy-850 px-4 py-2.5 text-left">
       <div className="min-w-0">
         <p className="text-xs text-mist">{label}</p>
-        <p className="truncate font-medium">{value}</p>
+        <p className="break-all font-medium">{value}</p>
       </div>
       <button type="button" onClick={copy} className="btn btn-secondary btn-sm shrink-0" aria-label={`Copy ${label}`}>
         {copied ? <Check className="h-4 w-4 text-gold" /> : <Copy className="h-4 w-4" />}

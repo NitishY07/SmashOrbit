@@ -11,6 +11,14 @@
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
   }
+  /* Safety net: nothing may make the page wider than the screen, which would
+     make phones zoom the whole page out. "clip" keeps sticky elements working;
+     older browsers that don't know it simply ignore it. */
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
   /* Deep navy with soft blue light, echoing the Smash Orbit poster */
   body {
     background-color: #020817;
@@ -62,6 +70,18 @@
 .court-lines,
 .court-lines * {
   vector-effect: non-scaling-stroke;
+}
+
+/* 16:10 box for the sport cards, with a fallback for browsers without
+   aspect-ratio (iOS 14 and earlier). */
+.ratio-16-10 {
+  aspect-ratio: 16 / 10;
+}
+@supports not (aspect-ratio: 1) {
+  .ratio-16-10 {
+    height: 0;
+    padding-top: 62.5%;
+  }
 }
 
 /* The one load-time moment: court lines sweep in, left to right. */

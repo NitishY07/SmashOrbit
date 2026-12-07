@@ -16,7 +16,7 @@ const stroke = {
 
 function Football() {
   return (
-    <svg viewBox="-3 -3 111 74" className="h-full w-full" aria-hidden>
+    <svg viewBox="-3 -3 111 74" className="block h-full w-full max-h-full max-w-full" preserveAspectRatio="xMidYMid meet" aria-hidden>
       <g {...stroke}>
         <rect x="0" y="0" width="105" height="68" />
         <line x1="52.5" y1="0" x2="52.5" y2="68" />
@@ -39,7 +39,7 @@ function Football() {
 
 function Badminton() {
   return (
-    <svg viewBox="-0.4 -0.4 14.2 6.9" className="h-full w-full" aria-hidden>
+    <svg viewBox="-0.4 -0.4 14.2 6.9" className="block h-full w-full max-h-full max-w-full" preserveAspectRatio="xMidYMid meet" aria-hidden>
       <g {...stroke}>
         <rect x="0" y="0" width="13.4" height="6.1" />
         <line x1="0" y1="0.46" x2="13.4" y2="0.46" />
@@ -58,7 +58,7 @@ function Badminton() {
 
 function Pickleball() {
   return (
-    <svg viewBox="-1.5 -1.5 47 23" className="h-full w-full" aria-hidden>
+    <svg viewBox="-1.5 -1.5 47 23" className="block h-full w-full max-h-full max-w-full" preserveAspectRatio="xMidYMid meet" aria-hidden>
       <g {...stroke}>
         <rect x="0" y="0" width="44" height="20" />
         <line x1="15" y1="0" x2="15" y2="20" />
@@ -73,7 +73,7 @@ function Pickleball() {
 
 function Generic() {
   return (
-    <svg viewBox="-2 -2 64 34" className="h-full w-full" aria-hidden>
+    <svg viewBox="-2 -2 64 34" className="block h-full w-full max-h-full max-w-full" preserveAspectRatio="xMidYMid meet" aria-hidden>
       <g {...stroke}>
         <rect x="0" y="0" width="60" height="30" />
         <line x1="30" y1="0" x2="30" y2="30" />

@@ -76,12 +76,19 @@ export default async function HomePage() {
                     href={`/book/${sport.slug}`}
                     className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy-700 bg-navy-900/80 backdrop-blur transition-colors hover:border-gold/60"
                   >
-                    <div className="relative aspect-[16/10] bg-[radial-gradient(ellipse_at_30%_20%,#1B3A8F_0%,#0C1A3A_70%)] px-8 py-7 text-gold/85 transition-colors group-hover:text-gold">
+                    {/* The drawing is positioned absolutely so it can never change the card's
+                        size (iPhone Safari otherwise grows the card to a huge height). */}
+                    <div className="ratio-16-10 relative overflow-hidden bg-[radial-gradient(ellipse_at_30%_20%,#1B3A8F_0%,#0C1A3A_70%)] text-gold/85 transition-colors group-hover:text-gold">
                       {sport.image_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={sport.image_url} alt="" className="absolute inset-0 h-full w-full object-cover" />
                       ) : (
-                        <CourtArt slug={sport.slug} animate delayMs={150 + i * 140} className="h-full" />
+                        <CourtArt
+                          slug={sport.slug}
+                          animate
+                          delayMs={150 + i * 140}
+                          className="absolute inset-0 px-8 py-7"
+                        />
                       )}
                     </div>
                     <div className="flex flex-1 flex-col gap-4 p-6">
